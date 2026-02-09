@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <div class="user-info">
+                <span id="currentUser">Welcome, Admin</span>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- 통계 카드 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <p class="stat-number" id="totalUsers">1,234</p>
+                    <span class="stat-change positive">+12% from last month</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Sessions</h3>
+                    <p class="stat-number" id="activeSessions">89</p>
+                    <span class="stat-change positive">+5% from yesterday</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Server Status</h3>
+                    <p class="stat-number status-online">Online</p>
+                    <span class="stat-change neutral">All systems operational</span>
+                </div>
+                <div class="stat-card">
+                    <h3>CPU Usage</h3>
+                    <p class="stat-number" id="cpuUsage">45%</p>
+                    <span class="stat-change neutral">Normal</span>
+                </div>
+            </div>
+
+            <!-- 실시간 모니터링 -->
+            <div class="monitoring-section">
+                <h2>Real-time Monitoring</h2>
+                <div class="monitoring-grid">
+                    <div class="monitor-card">
+                        <h3>System Resources</h3>
+                        <div class="resource-item">
+                            <span>CPU</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="cpuBar" style="width: 45%"></div>
+                            </div>
+                            <span id="cpuPercent">45%</span>
+                        </div>
+                        <div class="resource-item">
+                            <span>Memory</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="memoryBar" style="width: 62%"></div>
+                            </div>
+                            <span id="memoryPercent">62%</span>
+                        </div>
+                        <div class="resource-item">
+                            <span>Disk</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="diskBar" style="width: 78%"></div>
+                            </div>
+                            <span id="diskPercent">78%</span>
+                        </div>
+                    </div>
+
+                    <div class="monitor-card">
+                        <h3>Recent Activities</h3>
+                        <ul id="activityLog" class="activity-list">
+                            <li><span class="time">10:23:15</span> User login: john@example.com</li>
+                            <li><span class="time">10:21:42</span> Database backup completed</li>
+                            <li><span class="time">10:18:30</span> New user registered</li>
+                            <li><span class="time">10:15:05</span> API request spike detected</li>
+                            <li><span class="time">10:12:33</span> System health check passed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 사용자 테이블 -->
+            <div class="users-section">
+                <h2>Recent Users</h2>
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td>001</td>
+                            <td>john_doe</td>
+                            <td>john@example.com</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td>2026-02-09 10:23</td>
+                        </tr>
+                        <tr>
+                            <td>002</td>
+                            <td>jane_smith</td>
+                            <td>jane@example.com</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td>2026-02-09 09:45</td>
+                        </tr>
+                        <tr>
+                            <td>003</td>
+                            <td>bob_wilson</td>
+                            <td>bob@example.com</td>
+                            <td><span class="badge badge-inactive">Inactive</span></td>
+                            <td>2026-02-08 18:30</td>
+                        </tr>
+                        <tr>
+                            <td>004</td>
+                            <td>alice_brown</td>
+                            <td>alice@example.com</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td>2026-02-09 08:15</td>
+                        </tr>
+                        <tr>
+                            <td>005</td>
+                            <td>charlie_davis</td>
+                            <td>charlie@example.com</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td>2026-02-09 10:01</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
